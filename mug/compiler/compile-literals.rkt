@@ -1,6 +1,5 @@
 #lang racket
 (provide compile-literals init-symbol-table compile-string-chars symbol->data-label)
-(require "../syntax/ast.rkt")
 (require "../syntax/literals.rkt")
 (require "../runtime/types.rkt")
 (require a86/ast a86/registers)
