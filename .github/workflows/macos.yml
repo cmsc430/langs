@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [macos-14, macos-15, macos-15-intel, macos-26]
+        os: [macos-15, macos-15-intel, macos-26]
         racket-variant: ['CS']
         racket-version: ['stable']
     runs-on: ${{ matrix.os }}
