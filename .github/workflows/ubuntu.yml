@@ -54,6 +54,5 @@ jobs:
 
     - name: Run tests
       id: langs-tests
-      continue-on-error: true
       run: |
         xvfb-run raco test -p langs
