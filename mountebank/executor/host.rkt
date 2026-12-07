@@ -15,15 +15,19 @@
   (value->bits (write-byte (bits->value bs))))
 (define (prim-raise-error)
   (raise 'err))
-(define runtime-symbol-table
-  (make-hash))
+
+
+(define current-runtime-symbol-table
+  (make-parameter
+   (make-hash)))
+
 ;; given pointer to string data for symbol
 ;; return canonical pointer
 (define (intern-symbol bs)
   (let ((s (bits->value (+ bs type-symb))))
-    (hash-ref runtime-symbol-table s
+    (hash-ref (current-runtime-symbol-table) s
               (λ ()
-                (hash-set! runtime-symbol-table s bs)
+                (hash-set! (current-runtime-symbol-table) s bs)
                 bs))))
 
 (define heap
@@ -31,7 +35,8 @@
 
 (define (asm-interp/host asm)  
   (parameterize
-      ([current-externs
+      ([current-runtime-symbol-table (make-hash)]
+       [current-externs
         (list (extern 'read_byte prim-read-byte (_fun -> _int64))
               (extern 'peek_byte prim-peek-byte (_fun -> _int64))
               (extern 'write_byte prim-write-byte (_fun _int64 -> _int64))
